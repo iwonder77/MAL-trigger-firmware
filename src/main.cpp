@@ -29,6 +29,7 @@
 #include <cstdint>
 #include <cstdio>
 
+#include "hardware/watchdog.h"
 #include "pico/stdlib.h"
 #include "tusb.h"
 
@@ -51,6 +52,7 @@ constexpr uint32_t DEBOUNCE_MS = 20;
 constexpr uint32_t BUSY_START_TIMEOUT_MS = 1000;
 constexpr uint32_t AUDIO_MAX_DURATION_MS = 7000;
 constexpr uint32_t COOLDOWN_PERIOD_MS = 100;
+constexpr uint32_t WATCHDOG_TIMEOUT_MS = 500;
 
 constexpr uint8_t USB_RHPORT = 0; // the RP2040 has only one USB port, number 0
 
@@ -154,9 +156,13 @@ int main(void) {
 
   KeyTap key_tap;
 
+  // turn on watchdog
+  watchdog_enable(WATCHDOG_TIMEOUT_MS, true);
+
   while (true) {
-    tud_task();       // let TinyUSB handle anything the computer asked for
-    key_tap.update(); // sends the next half of a tap (if one is waiting)
+    watchdog_update(); // pet the watchdog
+    tud_task();        // let TinyUSB handle anything the computer asked for
+    key_tap.update();  // sends the next half of a tap (if one is waiting)
 
     // read the time once on every loop, so every decision in this pass uses
     // the same value

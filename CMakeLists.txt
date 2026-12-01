@@ -105,16 +105,18 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 #     dependencies. Linking one adds its .c files to THIS target, compiled with
 #     THIS target's settings (including 4b).
 #
-#     pico_stdlib     gpio, timers, stdio, and the startup code that runs
-#                     before main()
-#     tinyusb_device  the TinyUSB device stack, configured by src/tusb_config.h.
-#                     Also defines LIB_TINYUSB_DEVICE=1, which tells the SDK
-#                     that this application owns the USB port.
-#     pico_unique_id  For the chip's unique ID, used as the USB serial number
+#     pico_stdlib         gpio, timers, stdio, and the startup code that runs
+#                         before main()
+#     tinyusb_device      the TinyUSB device stack, configured by src/tusb_config.h.
+#                         Also defines LIB_TINYUSB_DEVICE=1, which tells the SDK
+#                         that this application owns the USB port.
+#     pico_unique_id      For the chip's unique ID, used as the USB serial number
+#     hardware_watchdog   For the chip's built in watchdog
 target_link_libraries(${PROJECT_NAME} PRIVATE
   pico_stdlib
   tinyusb_device
   pico_unique_id
+  hardware_watchdog
 )
 
 # 4d. Route printf() to UART0 (GPIO0 TX / GPIO1 RX, from the board header).
